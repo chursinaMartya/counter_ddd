@@ -1,25 +1,27 @@
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 
 # функция которая считает количество оставшихся дней до дембеля
 def get_ddd(dmb_date_str):
-    '''
-    из полученной даты дембеля вычитается текущая дата
-    и возвращается количество дней до дембеля
-    '''
-    dmb_date_datetime = datetime.strptime(dmb_date_str, '%d/%m/%Y')
-    today = datetime.today()
-    ddd = (dmb_date_datetime - today).days
+
+    today = datetime.now(ZoneInfo('Europe/Moscow'))
+    dmb_date = datetime.strptime(dmb_date_str, '%d/%m/%Y')
+    dmb_date_datetime = dmb_date.replace(hour=6)
+
+    dmb_date_datetime = dmb_date_datetime.replace(
+        tzinfo=ZoneInfo('Europe/Moscow')
+        )
     
-    return ddd
+    dmb = dmb_date_datetime - today
+    days = dmb.days
+    hours = dmb.seconds // 3600
+    
+    return days, hours
 
 
 # функция которая считает сколько процентов службы пройдено
 def get_percents(ddd):
-    '''
-    находится процент от количества отслуженных дней,
-    с округлением до 1 знака после запятой
-    '''
     have_done = YEAR - ddd
     percents_done = have_done / YEAR * 100
     rounded_percents = round(percents_done, 1)
@@ -32,11 +34,11 @@ my_date = input('Введите дату дембеля в формате: d/m/Y
 
 # константа срока службы
 YEAR = 365
-# количество дней до дембеля (ддд)
-ddd = get_ddd(my_date)
+# количество дней и часов до дембеля (ддд)
+days, hours = get_ddd(my_date)
 # процентов службы пройдено
-percents = get_percents(ddd)
+percents = get_percents(days)
 
 # вывод подсчётов для пользователя
-print(f'До дембеля осталось {ddd} дней!')
+print(f'До дембеля осталось {days} дней {hours} часов.')
 print(f'Вы прошли {percents}% службы.')
