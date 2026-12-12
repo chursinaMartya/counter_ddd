@@ -6,8 +6,7 @@ from zoneinfo import ZoneInfo
 def get_ddd(dmb_date_str):
 
     today = datetime.now(ZoneInfo('Europe/Moscow'))
-    dmb_date = datetime.strptime(dmb_date_str, '%d/%m/%Y')
-    dmb_date_datetime = dmb_date.replace(hour=6)
+    dmb_date_datetime = dmb_date_str.replace(hour=6)
 
     dmb_date_datetime = dmb_date_datetime.replace(
         tzinfo=ZoneInfo('Europe/Moscow')
@@ -30,7 +29,21 @@ def get_percents(ddd):
 
 
 # пользователь вводит дату дембеля
-my_date = input('Введите дату дембеля в формате: d/m/Y ')
+while True:
+    my_date = input('Введите дату дембеля в формате: d/m/Y ')
+    try:
+        my_date = datetime.strptime(my_date, '%d/%m/%Y')
+        if my_date is str:
+            raise ValueError
+        
+    except ValueError:
+        print('Что-то пошло не так!')
+        print('Введите строго в формате: дд/мм/гггг')
+
+        continue
+
+    else:
+        break
 
 # константа срока службы
 YEAR = 365
