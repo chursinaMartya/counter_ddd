@@ -30,7 +30,7 @@ def get_percents(ddd):
 
 # пользователь вводит дату дембеля
 while True:
-    my_date = input('Введите дату дембеля в формате: d/m/Y ')
+    my_date = input('Введите дату дембеля в формате: дд/мм/гггг ')
     try:
         my_date = datetime.strptime(my_date, '%d/%m/%Y')
         if my_date is str:
@@ -45,9 +45,8 @@ while True:
     else:
         break
 
-# константа срока службы
 YEAR = 365
-# количество дней и часов до дембеля (ддд)
+# количество дней и часов до дембеля
 days, hours = get_ddd(my_date)
 # процентов службы пройдено
 percents = get_percents(days)
