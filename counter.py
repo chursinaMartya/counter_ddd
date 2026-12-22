@@ -15,8 +15,10 @@ def get_ddd(dmb_date_str):
     dmb = dmb_date_datetime - today
     days = dmb.days
     hours = dmb.seconds // 3600
+    minutes = (dmb.seconds % 3600) // 60
+    seconds = dmb.seconds % 60
     
-    return days, hours
+    return days, hours, minutes, seconds
 
 
 # функция которая считает сколько процентов службы пройдено
@@ -47,10 +49,14 @@ while True:
 
 YEAR = 365
 # количество дней и часов до дембеля
-days, hours = get_ddd(my_date)
+days, hours, minutes, seconds = get_ddd(my_date)
 # процентов службы пройдено
 percents = get_percents(days)
 
 # вывод подсчётов для пользователя
-print(f'До дембеля осталось {days} дней {hours} часов.')
+print('До дембеля осталось:')
+print(f'    дней: {days}')
+print(f'    часов: {hours}')
+print(f'    минут: {minutes}')
+print(f'    секунд: {seconds}')
 print(f'Вы прошли {percents}% службы.')
