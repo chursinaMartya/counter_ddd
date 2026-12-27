@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo
 
 
 # функция которая считает количество оставшихся дней до дембеля
-def get_ddd(dmb_date_str):
+def get_ddd(dmb_date_str, now):
 
     dmb_date_datetime = dmb_date_str.replace(hour=6)
 
@@ -11,21 +11,19 @@ def get_ddd(dmb_date_str):
         tzinfo=ZoneInfo('Europe/Moscow')
         )
     
-    dmb = dmb_date_datetime - TODAY
+    dmb = dmb_date_datetime - now
     days = dmb.days
     hours = dmb.seconds // 3600
     minutes = (dmb.seconds % 3600) // 60
     seconds = dmb.seconds % 60
-    
     return days, hours, minutes, seconds
 
 
 # функция которая считает сколько процентов службы пройдено
-def get_percents(ddd):
-    have_done = YEAR - ddd
-    percents_done = have_done / YEAR * 100
+def get_percents(ddd, total_days):
+    have_done = total_days - ddd
+    percents_done = have_done / total_days * 100
     rounded_percents = round(percents_done, 1)
-    
     return rounded_percents
 
 
@@ -49,7 +47,6 @@ while True:
 
         my_date = datetime.strptime(my_date, '%d/%m/%Y')
         my_date = my_date.replace(tzinfo=ZoneInfo('Europe/Moscow'))
-        
     except ValueError:
         print('Что-то пошло не так!')
         print('Введите строго в формате: дд/мм/гггг')
@@ -63,9 +60,9 @@ YEAR = 365
 TODAY = datetime.now(ZoneInfo('Europe/Moscow'))
 START_DATE = my_date - timedelta(days=365)
 # сколько до дембеля осталось
-days, hours, minutes, seconds = get_ddd(my_date)
+days, hours, minutes, seconds = get_ddd(my_date, TODAY)
 # процентов службы пройдено
-percents = get_percents(days)
+percents = get_percents(days, YEAR)
 # какой сегодня день службы из 365
 current_service_day = get_service_day(START_DATE, TODAY)
 
