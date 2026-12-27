@@ -4,3 +4,4 @@ notes.txt
 build/
 *.spec
 dist/
+__pycache__/
