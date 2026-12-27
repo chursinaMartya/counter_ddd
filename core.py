@@ -14,6 +14,8 @@ def get_percents(start_day, dmb_date, now):
     passed_time = now - start_day
 
     total_seconds = total_time.total_seconds()
+    if total_seconds == 0:
+        raise ValueError('Дата начала службы не может совпадать с датой дембеля')
     passed_seconds = passed_time.total_seconds()
 
     percents_done = round(passed_seconds / total_seconds * 100, 1)
