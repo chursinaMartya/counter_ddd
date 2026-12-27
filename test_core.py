@@ -30,6 +30,26 @@ def test_get_percents():
     assert result == 50.0
 
 
+def test_get_percents_start():
+    start_day = datetime(2027, 1, 1, 6, 0, 0)
+    dmb_date = datetime(2027, 1, 11, 6, 0, 0)
+    now = datetime(2027, 1, 1, 6, 0, 0)
+
+    result = get_percents(start_day, dmb_date, now)
+
+    assert result == 0.0
+
+
+def test_get_percents_end():
+    start_day = datetime(2027, 1, 1, 6, 0, 0)
+    dmb_date = datetime(2027, 1, 11, 6, 0, 0)
+    now = datetime(2027, 1, 11, 6, 0, 0)
+
+    result = get_percents(start_day, dmb_date, now)
+
+    assert result == 100.0
+    
+
 def test_get_service_day():
     start_day = datetime(2027, 1, 1, 6, 0, 0)
     now = datetime(2027, 1, 6, 6, 0, 0)
