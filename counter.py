@@ -39,10 +39,10 @@ def get_service_day(start_day, now):
 # запрос данных от пользователя, пользователь вводит дату дембеля
 while True:
     my_date = input(
-        'Введите дату дембеля в формате: дд/мм/гггг или введите q чтобы выйти '
+        'Введите дату дембеля в формате: дд/мм/гггг или нажмите Enter для выхода '
         )
     try:
-        if my_date.lower() == 'q':
+        if my_date == '':
             raise SystemExit
         if my_date == 'admin':
             my_date = '11/11/2027'
