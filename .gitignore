@@ -1,2 +1,6 @@
 venv/
 notes.txt
+.DS_Store
+build/
+*.spec
+dist/
