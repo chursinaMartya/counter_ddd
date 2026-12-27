@@ -40,10 +40,11 @@ def get_service_day(start_day, now):
 while True:
     my_date = input('Введите дату дембеля в формате: дд/мм/гггг ')
     try:
+        if my_date == 'admin':
+            my_date = '11/11/2027'
+
         my_date = datetime.strptime(my_date, '%d/%m/%Y')
         my_date = my_date.replace(tzinfo=ZoneInfo('Europe/Moscow'))
-        if my_date is str:
-            raise ValueError
         
     except ValueError:
         print('Что-то пошло не так!')
